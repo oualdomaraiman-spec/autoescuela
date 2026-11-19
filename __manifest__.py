@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "autoescuela",
+    'name': "Autoescuela",
 
-    'summary': "Short (1 phrase/line) summary of the module's purpose",
+    'summary': "Gestión de una autoescuela",
 
     'description': """
-Long description of module's purpose
+        Aplicación para gestionar una autoescuela 
     """,
 
-    'author': "My Company",
-    'website': "https://www.yourcompany.com",
+    'author': "Aiman Ouald Omar Alouat",
+    
 
     # Categories can be used to filter modules in modules listing
     # Check https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/data/ir_module_category_data.xml
@@ -30,5 +30,8 @@ Long description of module's purpose
     'demo': [
         'demo/demo.xml',
     ],
+    
+    'application' : True,
+    'installable' : True,
 }
 
