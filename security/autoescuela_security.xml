@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Definimos una categoría de seguridad para el módulo autoescuela -->
+    <record model="ir.module.category" id="autoescuela.module_category_autoescuela">
+        <field name="name">Autoescuela</field>
+        <field name="description">Este ayuda a gestionar tu autoescuela</field>
+        <field name="sequence">100</field>
+    </record>
+
+    <!-- Definimos el grupo de seguridad para el perfil 'Gestor' -->
+    <record id="group_autoescuela_gestor" model="res.groups">
+        <field name="name">Gestor</field>
+        <field name="category_id" ref="autoescuela.module_category_autoescuela"/>
+        <field name="comment"> Este ussuarios que gestionan alumnos, profesores y exámenes</field>
+    </record>
+
+    <!-- Definimos el grupo de seguridad para el perfil 'Director' y heredamos de 'Gestor' -->
+    <record id="group_autoescuela_director" model="res.groups">
+        <field name="name">Director</field>
+        <field name="category_id" ref="autoescuela.module_category_autoescuela"/>
+        <field name="comment">Este usuarios que gestionan las autoescuelas y tienen acceso completo</field>
+        <field name="implied_ids" eval="[(4, ref('group_autoescuela_gestor'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

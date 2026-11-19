@@ -31,6 +31,7 @@
         'demo/demo.xml',
     ],
     
+    #indicamos que es una aplicacion 
     'application' : True,
     'installable' : True,
 }
