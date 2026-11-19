@@ -1,19 +1,20 @@
 # -*- coding: utf-8 -*-
 
-# from odoo import models, fields, api
+from odoo import models, fields, api
 
-
-# class autoescuela(models.Model):
-#     _name = 'autoescuela.autoescuela'
-#     _description = 'autoescuela.autoescuela'
-
-#     name = fields.Char()
-#     value = fields.Integer()
-#     value2 = fields.Float(compute="_value_pc", store=True)
-#     description = fields.Text()
-#
-#     @api.depends('value')
-#     def _value_pc(self):
-#         for record in self:
-#             record.value2 = float(record.value) / 100
+class Autoescuela(models.Model):
+    
+    ## Nombre y descripcion 
+    _name = 'autoescuela.autoescuela'
+    _description = 'Autoescuela'
+    
+    # Datos de esta autoescuela
+    name = fields.Char(string="Nombre")
+    domicilio = fields.Char(string="Domicilio")
+    localidad = fields.Char(string="Localidad")
+    provincia = fields.Char(string="Provincia")
+    contacto = fields.Char(string="Contacto")
+    
+    
+    
 
